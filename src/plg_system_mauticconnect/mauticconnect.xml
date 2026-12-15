@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>plg_system_mauticconnect</name>
+	<author>Ralf Fleischer</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Ralf Fleischer</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_MAUTICCONNECT_XML_DESCRIPTION</description>
+	<namespace path="src">RalfFleischer\Plugin\System\MauticConnect</namespace>
+	<files>
+		<folder plugin="mauticconnect">services</folder>
+		<folder>src</folder>
+		<folder>sql</folder>
+	</files>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+			<file driver="postgresql" charset="utf8">sql/install.postgresql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+			<file driver="postgresql" charset="utf8">sql/uninstall.postgresql.utf8.sql</file>
+		</sql>
+	</uninstall>
+	<update>
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+			<schemapath type="postgresql">sql/updates/postgresql</schemapath>
+		</schemas>
+	</update>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_system_mauticconnect.ini</language>
+		<language tag="en-GB">en-GB/plg_system_mauticconnect.sys.ini</language>
+		<language tag="de-DE">de-DE/plg_system_mauticconnect.ini</language>
+		<language tag="de-DE">de-DE/plg_system_mauticconnect.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params" addfieldprefix="RalfFleischer\Library\MauticConnect\Field">
+			<fieldset name="basic" label="PLG_SYSTEM_MAUTICCONNECT_FIELDSET_CONNECTION">
+				<field name="status" type="Mauticstatus" />
+				<field name="base_url" type="url" label="PLG_SYSTEM_MAUTICCONNECT_BASE_URL" description="PLG_SYSTEM_MAUTICCONNECT_BASE_URL_DESC" hint="https://mautic.example.com" filter="url" validate="url" schemes="https,http" />
+				<field name="auth_mode" type="list" label="PLG_SYSTEM_MAUTICCONNECT_AUTH_MODE" description="PLG_SYSTEM_MAUTICCONNECT_AUTH_MODE_DESC" default="oauth2_cc">
+					<option value="oauth2_cc">PLG_SYSTEM_MAUTICCONNECT_AUTH_CC</option>
+					<option value="oauth2_code">PLG_SYSTEM_MAUTICCONNECT_AUTH_CODE</option>
+					<option value="basic">PLG_SYSTEM_MAUTICCONNECT_AUTH_BASIC</option>
+				</field>
+				<field name="client_id" type="text" label="PLG_SYSTEM_MAUTICCONNECT_CLIENT_ID" showon="auth_mode!:basic" filter="trim" autocomplete="off" />
+				<field name="client_secret" type="password" label="PLG_SYSTEM_MAUTICCONNECT_CLIENT_SECRET" showon="auth_mode!:basic" filter="raw" autocomplete="new-password" />
+				<field name="basic_user" type="text" label="PLG_SYSTEM_MAUTICCONNECT_BASIC_USER" showon="auth_mode:basic" filter="trim" autocomplete="off" />
+				<field name="basic_password" type="password" label="PLG_SYSTEM_MAUTICCONNECT_BASIC_PASSWORD" showon="auth_mode:basic" filter="raw" autocomplete="new-password" />
+				<field name="form_mode" type="list" label="PLG_SYSTEM_MAUTICCONNECT_FORM_MODE" description="PLG_SYSTEM_MAUTICCONNECT_FORM_MODE_DESC" default="js">
+					<option value="js">PLG_SYSTEM_MAUTICCONNECT_FORM_MODE_JS</option>
+					<option value="iframe">PLG_SYSTEM_MAUTICCONNECT_FORM_MODE_IFRAME</option>
+					<option value="html">PLG_SYSTEM_MAUTICCONNECT_FORM_MODE_HTML</option>
+				</field>
+				<field name="shortcodes_everywhere" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_SYSTEM_MAUTICCONNECT_SHORTCODES_EVERYWHERE" description="PLG_SYSTEM_MAUTICCONNECT_SHORTCODES_EVERYWHERE_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+
+			<fieldset name="tracking" label="PLG_SYSTEM_MAUTICCONNECT_FIELDSET_TRACKING" description="PLG_SYSTEM_MAUTICCONNECT_FIELDSET_TRACKING_DESC">
+				<field name="tracking" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="PLG_SYSTEM_MAUTICCONNECT_TRACKING">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="consent_mode" type="list" default="cookie" label="PLG_SYSTEM_MAUTICCONNECT_CONSENT_MODE" description="PLG_SYSTEM_MAUTICCONNECT_CONSENT_MODE_DESC" showon="tracking:1">
+					<option value="cookie">PLG_SYSTEM_MAUTICCONNECT_CONSENT_COOKIE</option>
+					<option value="event">PLG_SYSTEM_MAUTICCONNECT_CONSENT_EVENT</option>
+					<option value="always">PLG_SYSTEM_MAUTICCONNECT_CONSENT_ALWAYS</option>
+				</field>
+				<field name="consent_cookie" type="text" label="PLG_SYSTEM_MAUTICCONNECT_CONSENT_COOKIE_NAME" description="PLG_SYSTEM_MAUTICCONNECT_CONSENT_COOKIE_NAME_DESC" showon="tracking:1[AND]consent_mode:cookie" filter="string" />
+				<field name="consent_value" type="text" label="PLG_SYSTEM_MAUTICCONNECT_CONSENT_COOKIE_VALUE" description="PLG_SYSTEM_MAUTICCONNECT_CONSENT_COOKIE_VALUE_DESC" showon="tracking:1[AND]consent_mode:cookie" filter="string" />
+				<field name="respect_dnt" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_SYSTEM_MAUTICCONNECT_RESPECT_DNT" description="PLG_SYSTEM_MAUTICCONNECT_RESPECT_DNT_DESC" showon="tracking:1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="tracking_identify" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="PLG_SYSTEM_MAUTICCONNECT_IDENTIFY" description="PLG_SYSTEM_MAUTICCONNECT_IDENTIFY_DESC" showon="tracking:1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="tracking_exclude_groups" type="usergrouplist" multiple="true" layout="joomla.form.field.list-fancy-select" label="PLG_SYSTEM_MAUTICCONNECT_EXCLUDE_GROUPS" description="PLG_SYSTEM_MAUTICCONNECT_EXCLUDE_GROUPS_DESC" showon="tracking:1" />
+			</fieldset>
+
+			<fieldset name="contactform" label="PLG_SYSTEM_MAUTICCONNECT_FIELDSET_CONTACT" description="PLG_SYSTEM_MAUTICCONNECT_FIELDSET_CONTACT_DESC">
+				<field name="contact_sync" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="PLG_SYSTEM_MAUTICCONNECT_CONTACT_SYNC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="contact_tags" type="text" default="kontaktformular" label="PLG_SYSTEM_MAUTICCONNECT_CONTACT_TAGS" description="PLG_SYSTEM_MAUTICCONNECT_TAGS_DESC" showon="contact_sync:1" />
+				<field name="contact_segments" type="Mauticlist" entity="segments" multiple="true" layout="joomla.form.field.list-fancy-select" label="PLG_SYSTEM_MAUTICCONNECT_CONTACT_SEGMENTS" showon="contact_sync:1" />
+				<field name="contact_campaign" type="Mauticlist" entity="campaigns" label="PLG_SYSTEM_MAUTICCONNECT_CONTACT_CAMPAIGN" showon="contact_sync:1">
+					<option value="">JNONE</option>
+				</field>
+				<field name="contact_points" type="number" default="0" filter="integer" label="PLG_SYSTEM_MAUTICCONNECT_CONTACT_POINTS" showon="contact_sync:1" />
+				<field name="contact_note" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_SYSTEM_MAUTICCONNECT_CONTACT_NOTE_LABEL" showon="contact_sync:1">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="contact_email" type="Mauticlist" entity="emails" label="PLG_SYSTEM_MAUTICCONNECT_CONTACT_EMAIL" description="PLG_SYSTEM_MAUTICCONNECT_CONTACT_EMAIL_DESC" showon="contact_sync:1">
+					<option value="">JNONE</option>
+				</field>
+			</fieldset>
+
+			<fieldset name="advanced">
+				<field name="timeout" type="number" default="10" min="2" max="60" filter="integer" label="PLG_SYSTEM_MAUTICCONNECT_TIMEOUT" />
+				<field name="cache_ttl" type="number" default="300" min="0" filter="integer" label="PLG_SYSTEM_MAUTICCONNECT_CACHE_TTL" description="PLG_SYSTEM_MAUTICCONNECT_CACHE_TTL_DESC" />
+				<field name="log_debug" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="PLG_SYSTEM_MAUTICCONNECT_LOG_DEBUG" description="PLG_SYSTEM_MAUTICCONNECT_LOG_DEBUG_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

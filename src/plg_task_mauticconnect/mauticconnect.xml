@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="task" method="upgrade">
+	<name>plg_task_mauticconnect</name>
+	<author>Ralf Fleischer</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Ralf Fleischer</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description>PLG_TASK_MAUTICCONNECT_XML_DESCRIPTION</description>
+	<namespace path="src">RalfFleischer\Plugin\Task\MauticConnect</namespace>
+	<files>
+		<folder plugin="mauticconnect">services</folder>
+		<folder>src</folder>
+		<folder>forms</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_task_mauticconnect.ini</language>
+		<language tag="en-GB">en-GB/plg_task_mauticconnect.sys.ini</language>
+		<language tag="de-DE">de-DE/plg_task_mauticconnect.ini</language>
+		<language tag="de-DE">de-DE/plg_task_mauticconnect.sys.ini</language>
+	</languages>
+</extension>

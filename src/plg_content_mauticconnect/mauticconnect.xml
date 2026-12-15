@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="content" method="upgrade">
+	<name>plg_content_mauticconnect</name>
+	<author>Ralf Fleischer</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Ralf Fleischer</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description>PLG_CONTENT_MAUTICCONNECT_XML_DESCRIPTION</description>
+	<namespace path="src">RalfFleischer\Plugin\Content\MauticConnect</namespace>
+	<files>
+		<folder plugin="mauticconnect">services</folder>
+		<folder>src</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_content_mauticconnect.ini</language>
+		<language tag="en-GB">en-GB/plg_content_mauticconnect.sys.ini</language>
+		<language tag="de-DE">de-DE/plg_content_mauticconnect.ini</language>
+		<language tag="de-DE">de-DE/plg_content_mauticconnect.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field name="joomla_tags" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="PLG_CONTENT_MAUTICCONNECT_JOOMLA_TAGS" description="PLG_CONTENT_MAUTICCONNECT_JOOMLA_TAGS_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="tag_prefix" type="text" default="" label="PLG_CONTENT_MAUTICCONNECT_TAG_PREFIX" description="PLG_CONTENT_MAUTICCONNECT_TAG_PREFIX_DESC" showon="joomla_tags:1" />
+				<field name="category_field" type="text" default="" label="PLG_CONTENT_MAUTICCONNECT_CATEGORY_FIELD" description="PLG_CONTENT_MAUTICCONNECT_CATEGORY_FIELD_DESC" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>

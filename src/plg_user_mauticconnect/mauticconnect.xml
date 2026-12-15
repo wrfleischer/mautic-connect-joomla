@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="user" method="upgrade">
+	<name>plg_user_mauticconnect</name>
+	<author>Ralf Fleischer</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Ralf Fleischer</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description>PLG_USER_MAUTICCONNECT_XML_DESCRIPTION</description>
+	<namespace path="src">RalfFleischer\Plugin\User\MauticConnect</namespace>
+	<files>
+		<folder plugin="mauticconnect">services</folder>
+		<folder>src</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_user_mauticconnect.ini</language>
+		<language tag="en-GB">en-GB/plg_user_mauticconnect.sys.ini</language>
+		<language tag="de-DE">de-DE/plg_user_mauticconnect.ini</language>
+		<language tag="de-DE">de-DE/plg_user_mauticconnect.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params" addfieldprefix="RalfFleischer\Library\MauticConnect\Field">
+			<fieldset name="basic" label="PLG_USER_MAUTICCONNECT_FIELDSET_WHEN">
+				<field name="sync_new" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_USER_MAUTICCONNECT_SYNC_NEW">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="sync_update" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_USER_MAUTICCONNECT_SYNC_UPDATE">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="sync_backend" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_USER_MAUTICCONNECT_SYNC_BACKEND">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="only_active" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_USER_MAUTICCONNECT_ONLY_ACTIVE" description="PLG_USER_MAUTICCONNECT_ONLY_ACTIVE_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="exclude_groups" type="usergrouplist" multiple="true" layout="joomla.form.field.list-fancy-select" label="PLG_USER_MAUTICCONNECT_EXCLUDE_GROUPS" />
+				<field name="consent_field" type="text" default="" label="PLG_USER_MAUTICCONNECT_CONSENT_FIELD" description="PLG_USER_MAUTICCONNECT_CONSENT_FIELD_DESC" />
+				<field name="consent_revoked_tag" type="text" default="einwilligung-widerrufen" label="PLG_USER_MAUTICCONNECT_CONSENT_REVOKED_TAG" showon="consent_field!:" />
+			</fieldset>
+
+			<fieldset name="data" label="PLG_USER_MAUTICCONNECT_FIELDSET_DATA">
+				<field name="name_mode" type="list" default="split" label="PLG_USER_MAUTICCONNECT_NAME_MODE">
+					<option value="split">PLG_USER_MAUTICCONNECT_NAME_SPLIT</option>
+					<option value="first">PLG_USER_MAUTICCONNECT_NAME_FIRST</option>
+				</field>
+				<field name="field_map" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable-table" label="PLG_USER_MAUTICCONNECT_FIELD_MAP" description="PLG_USER_MAUTICCONNECT_FIELD_MAP_DESC">
+					<form>
+						<field name="joomla" type="text" label="PLG_USER_MAUTICCONNECT_FIELD_JOOMLA" hint="username / feldname" />
+						<field name="mautic" type="Mauticlist" entity="fields" addfieldprefix="RalfFleischer\Library\MauticConnect\Field" label="PLG_USER_MAUTICCONNECT_FIELD_MAUTIC">
+							<option value="">JSELECT</option>
+						</field>
+					</form>
+				</field>
+				<field name="overwrite_blank" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="PLG_USER_MAUTICCONNECT_OVERWRITE_BLANK">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field name="tags" type="text" default="joomla-benutzer" label="PLG_USER_MAUTICCONNECT_TAGS" description="PLG_USER_MAUTICCONNECT_TAGS_DESC" />
+			</fieldset>
+
+			<fieldset name="marketing" label="PLG_USER_MAUTICCONNECT_FIELDSET_MARKETING" description="PLG_USER_MAUTICCONNECT_FIELDSET_MARKETING_DESC">
+				<field name="segments" type="Mauticlist" entity="segments" multiple="true" layout="joomla.form.field.list-fancy-select" label="PLG_USER_MAUTICCONNECT_SEGMENTS" />
+				<field name="campaigns" type="Mauticlist" entity="campaigns" multiple="true" layout="joomla.form.field.list-fancy-select" label="PLG_USER_MAUTICCONNECT_CAMPAIGNS" />
+				<field name="stage" type="Mauticlist" entity="stages" label="PLG_USER_MAUTICCONNECT_STAGE">
+					<option value="">JNONE</option>
+				</field>
+				<field name="points" type="number" default="0" filter="integer" label="PLG_USER_MAUTICCONNECT_POINTS" />
+				<field name="welcome_email" type="Mauticlist" entity="emails" label="PLG_USER_MAUTICCONNECT_WELCOME_EMAIL" description="PLG_USER_MAUTICCONNECT_WELCOME_EMAIL_DESC">
+					<option value="">JNONE</option>
+				</field>
+				<field name="group_map" type="subform" multiple="true" layout="joomla.form.field.subform.repeatable-table" label="PLG_USER_MAUTICCONNECT_GROUP_MAP" description="PLG_USER_MAUTICCONNECT_GROUP_MAP_DESC">
+					<form>
+						<field name="group" type="usergrouplist" label="PLG_USER_MAUTICCONNECT_GROUP" />
+						<field name="segment" type="Mauticlist" entity="segments" addfieldprefix="RalfFleischer\Library\MauticConnect\Field" label="PLG_USER_MAUTICCONNECT_SEGMENT">
+							<option value="">JNONE</option>
+						</field>
+						<field name="tag" type="text" label="PLG_USER_MAUTICCONNECT_TAG" />
+					</form>
+				</field>
+				<field name="group_remove" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_USER_MAUTICCONNECT_GROUP_REMOVE">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+
+			<fieldset name="delete" label="PLG_USER_MAUTICCONNECT_FIELDSET_DELETE">
+				<field name="on_delete" type="list" default="tag" label="PLG_USER_MAUTICCONNECT_ON_DELETE" description="PLG_USER_MAUTICCONNECT_ON_DELETE_DESC">
+					<option value="none">PLG_USER_MAUTICCONNECT_ON_DELETE_NONE</option>
+					<option value="tag">PLG_USER_MAUTICCONNECT_ON_DELETE_TAG</option>
+					<option value="dnc">PLG_USER_MAUTICCONNECT_ON_DELETE_DNC</option>
+					<option value="delete">PLG_USER_MAUTICCONNECT_ON_DELETE_DELETE</option>
+				</field>
+				<field name="delete_tag" type="text" default="joomla-geloescht" label="PLG_USER_MAUTICCONNECT_DELETE_TAG" showon="on_delete:tag,dnc" />
+			</fieldset>
+		</fields>
+	</config>
+</extension>

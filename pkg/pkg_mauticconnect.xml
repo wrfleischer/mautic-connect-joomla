@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" method="upgrade">
+	<name>Mautic Connect</name>
+	<packagename>mauticconnect</packagename>
+	<author>Ralf Fleischer</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Ralf Fleischer</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description><![CDATA[<p><strong>Mautic Connect</strong> – Mautic in Joomla 5/6: OAuth2-API, Tracking mit Einwilligung, Formulare, dynamische Inhalte, Fokus-Elemente, Assets, Landingpages, Benutzer- und Kontaktformular-Abgleich, Editor-Schaltfläche, Modul und Planer-Aufgaben.</p><p>Einrichten: System → Plugins → „System - Mautic Connect“.</p>]]></description>
+	<scriptfile>script.php</scriptfile>
+	<blockChildUninstall>true</blockChildUninstall>
+	<files folder="packages">
+		<file type="library" id="mauticconnect">lib_mauticconnect.zip</file>
+		<file type="plugin" id="mauticconnect" group="system">plg_system_mauticconnect.zip</file>
+		<file type="plugin" id="mauticconnect" group="content">plg_content_mauticconnect.zip</file>
+		<file type="plugin" id="mauticconnect" group="user">plg_user_mauticconnect.zip</file>
+		<file type="plugin" id="mauticconnect" group="editors-xtd">plg_editors-xtd_mauticconnect.zip</file>
+		<file type="plugin" id="mauticconnect" group="task">plg_task_mauticconnect.zip</file>
+		<file type="module" id="mod_mauticconnect" client="site">mod_mauticconnect.zip</file>
+	</files>
+</extension>

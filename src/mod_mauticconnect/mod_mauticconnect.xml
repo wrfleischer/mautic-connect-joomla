@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>mod_mauticconnect</name>
+	<author>Ralf Fleischer</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Ralf Fleischer</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.0.0</version>
+	<description>MOD_MAUTICCONNECT_XML_DESCRIPTION</description>
+	<namespace path="src">RalfFleischer\Module\MauticConnect</namespace>
+	<files>
+		<folder module="mod_mauticconnect">services</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/mod_mauticconnect.ini</language>
+		<language tag="en-GB">en-GB/mod_mauticconnect.sys.ini</language>
+		<language tag="de-DE">de-DE/mod_mauticconnect.ini</language>
+		<language tag="de-DE">de-DE/mod_mauticconnect.sys.ini</language>
+	</languages>
+	<config>
+		<fields name="params" addfieldprefix="RalfFleischer\Library\MauticConnect\Field">
+			<fieldset name="basic">
+				<field name="element" type="list" default="form" label="MOD_MAUTICCONNECT_ELEMENT">
+					<option value="form">MOD_MAUTICCONNECT_ELEMENT_FORM</option>
+					<option value="dwc">MOD_MAUTICCONNECT_ELEMENT_DWC</option>
+					<option value="focus">MOD_MAUTICCONNECT_ELEMENT_FOCUS</option>
+					<option value="asset">MOD_MAUTICCONNECT_ELEMENT_ASSET</option>
+					<option value="page">MOD_MAUTICCONNECT_ELEMENT_PAGE</option>
+					<option value="video">MOD_MAUTICCONNECT_ELEMENT_VIDEO</option>
+					<option value="shortcode">MOD_MAUTICCONNECT_ELEMENT_SHORTCODE</option>
+				</field>
+				<field name="form_id" type="Mauticlist" entity="forms" label="MOD_MAUTICCONNECT_FORM" showon="element:form">
+					<option value="">JSELECT</option>
+				</field>
+				<field name="form_mode" type="list" default="" label="MOD_MAUTICCONNECT_FORM_MODE" showon="element:form">
+					<option value="">JGLOBAL_USE_GLOBAL</option>
+					<option value="js">JavaScript</option>
+					<option value="iframe">iFrame</option>
+					<option value="html">HTML (API)</option>
+				</field>
+				<field name="height" type="number" default="600" filter="integer" label="MOD_MAUTICCONNECT_HEIGHT" showon="element:form[AND]form_mode:iframe" />
+				<field name="slot" type="text" label="MOD_MAUTICCONNECT_SLOT" description="MOD_MAUTICCONNECT_SLOT_DESC" showon="element:dwc" />
+				<field name="default_content" type="editor" filter="safehtml" buttons="false" label="MOD_MAUTICCONNECT_DEFAULT_CONTENT" showon="element:dwc" />
+				<field name="focus_id" type="Mauticlist" entity="focus" label="MOD_MAUTICCONNECT_FOCUS" showon="element:focus">
+					<option value="">JSELECT</option>
+				</field>
+				<field name="asset_id" type="Mauticlist" entity="assets" label="MOD_MAUTICCONNECT_ASSET" showon="element:asset">
+					<option value="">JSELECT</option>
+				</field>
+				<field name="page_id" type="Mauticlist" entity="pages" label="MOD_MAUTICCONNECT_PAGE" showon="element:page">
+					<option value="">JSELECT</option>
+				</field>
+				<field name="link_text" type="text" label="MOD_MAUTICCONNECT_LINK_TEXT" showon="element:asset,page" />
+				<field name="video_src" type="url" label="MOD_MAUTICCONNECT_VIDEO_SRC" showon="element:video" />
+				<field name="video_form" type="Mauticlist" entity="forms" label="MOD_MAUTICCONNECT_VIDEO_FORM" showon="element:video">
+					<option value="">JNONE</option>
+				</field>
+				<field name="video_gate" type="number" default="15" filter="integer" label="MOD_MAUTICCONNECT_VIDEO_GATE" showon="element:video" />
+				<field name="video_width" type="number" default="640" filter="integer" label="MOD_MAUTICCONNECT_VIDEO_WIDTH" showon="element:video" />
+				<field name="video_height" type="number" default="360" filter="integer" label="MOD_MAUTICCONNECT_VIDEO_HEIGHT" showon="element:video" />
+				<field name="shortcode" type="textarea" rows="4" filter="raw" label="MOD_MAUTICCONNECT_SHORTCODE" description="MOD_MAUTICCONNECT_SHORTCODE_DESC" showon="element:shortcode" />
+				<field name="intro" type="editor" filter="safehtml" buttons="false" label="MOD_MAUTICCONNECT_INTRO" />
+				<field name="tags" type="text" label="MOD_MAUTICCONNECT_TAGS" description="MOD_MAUTICCONNECT_TAGS_DESC" />
+			</fieldset>
+			<fieldset name="advanced">
+				<field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout" />
+				<field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier" />
+				<field name="cache" type="list" label="COM_MODULES_FIELD_CACHING_LABEL" default="0" filter="integer" validate="options">
+					<option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>
