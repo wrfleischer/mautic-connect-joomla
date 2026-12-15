@@ -2,6 +2,8 @@
 
 Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dynamische Inhalte, Tracking mit Einwilligung und Kontaktabgleich, gesteuert über Shortcodes im Joomla-Editor.
 
+**Ausführliche Anleitung:** [docs/anleitung.md](docs/anleitung.md) (Installation, Verbindung per OAuth2, Tracking und DSGVO, alle Shortcodes, Benutzer-Abgleich, Planer-Aufgaben, Fehlersuche).
+
 ## Inhalt des Pakets
 
 - **Bibliothek:** API-Client (OAuth2 Client Credentials, OAuth2 Authorization Code oder Basic Auth), Token-Speicher, Shortcodes, Kontaktabgleich
@@ -27,7 +29,7 @@ Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dyn
 
 1. Paket bauen (siehe unten) oder ein fertiges Paket unter [Releases](https://github.com/wrfleischer/mautic-connect-joomla/releases) herunterladen, sobald verfügbar.
 2. In Joomla: **System → Erweiterungen installieren → Paketdatei hochladen**.
-3. Einrichten unter **System → Plugins → „System - Mautic Connect“**: Mautic-URL und Zugangsart eintragen. In Mautic dafür unter *Einstellungen → API-Zugangsdaten* einen OAuth2-Client anlegen.
+3. Einrichten unter **System → Plugins → „System - Mautic Connect“**: Mautic-URL und Zugangsart eintragen. In Mautic dafür unter *Einstellungen → API-Zugangsdaten* einen OAuth2-Client anlegen. Schritt für Schritt: [Anleitung, Abschnitt 3](docs/anleitung.md).
 
 ## Paket bauen
 
