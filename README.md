@@ -59,7 +59,7 @@ Mehrere Joomla-Seiten können dasselbe Mautic nutzen. Jeder Kontakt bekommt das 
 
 ## Stand
 
-Version 1.3.1. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Verbindung und Formulare laufen auch mit einem echten Mautic 7. Rückmeldungen sind willkommen.
+Version 1.4.0. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Verbindung und Formulare laufen auch mit einem echten Mautic 7. Rückmeldungen sind willkommen.
 
 ## Mitmachen
 

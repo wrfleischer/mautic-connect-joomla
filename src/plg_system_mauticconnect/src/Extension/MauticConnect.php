@@ -166,7 +166,13 @@ JS;
         $app = $this->getApplication();
 
         if ($app->isClient('site') && FormProxy::hasPlaceholder($body = (string) $app->getBody())) {
-            $app->setBody(FormProxy::process($body));
+            $body = FormProxy::process($body);
+
+            if (FormProxy::wasRendered() && ($end = strripos($body, '</body>')) !== false) {
+                $body = substr_replace($body, FormProxy::script(), $end, 0);
+            }
+
+            $app->setBody($body);
         }
     }
 

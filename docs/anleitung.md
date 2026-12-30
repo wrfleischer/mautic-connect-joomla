@@ -1,10 +1,10 @@
 # Mautic Connect für Joomla – Anleitung
 
-Version 1.3.1 · Joomla 5.2 und 6 · PHP 8.1+
+Version 1.4.0 · Joomla 5.2 und 6 · PHP 8.1+
 
 Mautic Connect ersetzt das alte Mautic-Plugin für Joomla 3. Es läuft unter Joomla 5.2 und Joomla 6 (getestet mit 6.2.2), spricht die Mautic-REST-API über OAuth2 an und bringt fast alles, was Mautic auf einer Website kann, in Joomla: Tracking mit Einwilligung, Formulare, dynamische Inhalte, Fokus-Elemente, Downloads, Landingpages, Abgleich von Benutzern und Kontaktformular, eine Editor-Schaltfläche, ein Modul und zwei Aufgaben für den Planer.
 
-Paket: `pkg_mauticconnect_1.3.1.zip` (selbst bauen mit `./build.sh` oder aus dem Ordner [releases](../releases)).
+Paket: `pkg_mauticconnect_1.4.0.zip` (selbst bauen mit `./build.sh` oder aus dem Ordner [releases](../releases)).
 
 ## 1. Was im Paket steckt
 
@@ -22,7 +22,7 @@ Nach der Installation sind System-, Inhalts-, Editor- und Aufgaben-Plugin aktiv.
 
 ## 2. Installation
 
-1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.3.1.zip`.
+1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.4.0.zip`.
 2. Ein altes Mautic-Plugin (Joomla 3) vorher deinstallieren. Die Shortcodes bleiben gültig (siehe Abschnitt 5).
 3. Weiter mit Abschnitt 3.
 
@@ -95,7 +95,7 @@ Was dann passiert:
 - Wer schneller als drei Sekunden abschickt, muss es noch einmal versuchen.
 - Pro Anschluss sind fünf Nachrichten pro Stunde erlaubt (im System-Plugin einstellbar: „Nachrichten pro Stunde“). Die IP-Adresse wird dafür nicht im Klartext gespeichert, sondern nur ein Prüfwert, der nach einer Stunde verfällt.
 - Bei einem Fehler bleiben die Eingaben stehen.
-- Nach dem Absenden steht der Dank an der Stelle des Formulars. Eine Weiterleitung in Mautic wird dabei nicht benutzt.
+- Nach dem Absenden bleibt die Seite stehen (ab 1.4.0), nur das Formular wird gegen den Dank ausgetauscht. Ohne JavaScript im Browser wird die Seite neu geladen und springt zum Dank. Eine Weiterleitung in Mautic wird dabei nicht benutzt.
 
 **Geheimes Feld (empfohlen):** Lege in Mautic im Formular ein Captcha-Feld an und trage als Antwort eine lange zufällige Zeichenfolge ein. Joomla zeigt das Feld nicht an und füllt es selbst aus. Wer sein Formular direkt an Mautic schickt, kennt die Antwort nicht und wird abgewiesen. Ein Captcha-Feld **ohne** Antwort bleibt als unsichtbare Falle für Bots im Formular.
 

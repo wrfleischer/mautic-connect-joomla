@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.4.0 – 30.12.2026
+- Beim Absenden bleibt die Seite stehen, nur das Formular wird gegen den Dank ausgetauscht. Ohne JavaScript wird die Seite wie bisher neu geladen.
+- Der Dank steht in einem Kasten und wird nicht mehr von einem festen Kopfbereich verdeckt. Dasselbe gilt für Hinweise bei falschen Eingaben.
+
 ## 1.3.1 – 30.12.2026
 - Schrift in den Formularfeldern bleibt lesbar, wenn das Template zwischen hell und dunkel wechselt.
 

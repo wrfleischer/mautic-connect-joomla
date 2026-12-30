@@ -80,6 +80,52 @@ final class FormProxy
     }
 
     /**
+     * Sends the form in the background and replaces only the form, so the page stays where it is.
+     * It uses the same addresses as without JavaScript: the answer is the finished page, of which only this form is taken.
+     */
+    public static function script(): string
+    {
+        return <<<'HTML'
+<script data-mauticconnect="form">
+(function(){
+  if(!window.fetch||!window.DOMParser||!window.URLSearchParams){return;}
+  function swap(box,html){
+    var fresh=new DOMParser().parseFromString(html,'text/html').getElementById(box.id);
+    if(!fresh){return false;}
+    box.innerHTML=fresh.innerHTML;
+    box.removeAttribute('aria-busy');
+    var hit=box.querySelector('.mauticconnect-done-box,.mauticconnect-error')||box;
+    var r=hit.getBoundingClientRect(), h=window.innerHeight;
+    if(r.top<h*0.2||r.bottom>h*0.9){hit.scrollIntoView({block:'center'});}
+    hit.setAttribute('tabindex','-1');
+    hit.style.outline='none';
+    hit.focus({preventScroll:true});
+    return true;
+  }
+  document.addEventListener('submit',function(e){
+    var form=e.target, box=form.closest&&form.closest('.mauticconnect-form[id]');
+    if(e.defaultPrevented||!box||!form.querySelector('[name="mc_token"]')){return;}
+    e.preventDefault();
+    if(box.getAttribute('aria-busy')==='true'){return;}
+    var button=form.querySelector('[type="submit"]'), data=new URLSearchParams(new FormData(form));
+    box.setAttribute('aria-busy','true');
+    if(button){button.disabled=true;button.style.opacity='.6';}
+    function plain(){if(button){button.disabled=false;}HTMLFormElement.prototype.submit.call(form);}
+    fetch(form.action,{method:'POST',body:data,credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){if(!swap(box,t)){plain();}}).catch(plain);
+  });
+  document.addEventListener('click',function(e){
+    var link=e.target.closest&&e.target.closest('.mauticconnect-again a'), box=link&&link.closest('.mauticconnect-form[id]');
+    if(!box||e.ctrlKey||e.metaKey||e.shiftKey||e.button){return;}
+    e.preventDefault();
+    var go=function(){window.location.href=link.href;};
+    fetch(link.href,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){if(!swap(box,t)){go();}}).catch(go);
+  });
+})();
+</script>
+HTML;
+    }
+
+    /**
      * True if this page contains a form with a question and must not be stored in the page cache.
      */
     public static function wasRendered(): bool
@@ -113,7 +159,7 @@ final class FormProxy
         $mine  = $input->getInt('mautic_form', 0) === $id;
 
         if ($mine && $input->getInt('mautic_done', 0) === 1) {
-            return $open . self::thanks($form, $thanks) . '</div>';
+            return $open . self::thanks($form, $thanks) . Renderer::fieldStyle() . '</div>';
         }
 
         $flash = [];
@@ -135,8 +181,8 @@ final class FormProxy
             $thanks = '<p>' . self::e($text !== '' ? $text : Lang::text('LIB_MAUTICCONNECT_FORM_THANKS')) . '</p>';
         }
 
-        return '<div class="mauticconnect-thanks" role="status">' . $thanks . '</div><p class="mauticconnect-again"><a href="'
-            . self::e(self::pageUrl()->toString(['path', 'query'])) . '">' . self::e(Lang::text('LIB_MAUTICCONNECT_FORM_AGAIN')) . '</a></p>';
+        return '<div class="mauticconnect-done-box"><div class="mauticconnect-thanks" role="status">' . $thanks . '</div><p class="mauticconnect-again"><a href="'
+            . self::e(self::pageUrl()->toString(['path', 'query'])) . '">' . self::e(Lang::text('LIB_MAUTICCONNECT_FORM_AGAIN')) . '</a></p></div>';
     }
 
     private static function messages(array $messages): string

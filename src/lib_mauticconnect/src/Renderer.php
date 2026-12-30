@@ -100,6 +100,8 @@ final class Renderer
     /**
      * Mautic gives the fields a white background but no text colour. Templates that switch between
      * light and dark would then show white text on white fields, so both are set together.
+     *
+     * scroll-margin-top keeps the thank-you text and messages below a fixed page header.
      */
     public static function fieldStyle(): string
     {
@@ -108,6 +110,11 @@ final class Renderer
             . '.mauticconnect-form .mauticform-innerform .mauticform-selectbox{color:#212529;caret-color:#212529;-webkit-text-fill-color:#212529;background-color:#fff;color-scheme:light}'
             . '.mauticconnect-form .mauticform-innerform .mauticform-input::placeholder,.mauticconnect-form .mauticform-innerform .mauticform-textarea::placeholder'
             . '{color:#5f676e;-webkit-text-fill-color:#5f676e;opacity:1}'
+            . '.mauticconnect-form[id]{scroll-margin-top:30vh}'
+            . '.mauticconnect-done-box{max-width:600px;margin:2rem auto;padding:2rem 1.5rem;border:2px solid currentColor;border-radius:8px;text-align:center}'
+            . '.mauticconnect-done-box .mauticconnect-thanks{font-size:1.35em;line-height:1.5}'
+            . '.mauticconnect-done-box .mauticconnect-again{margin:1.25rem 0 0}'
+            . '.mauticconnect-done-box .mauticconnect-again a{color:inherit;text-decoration:underline}'
             . '</style>';
     }
 
@@ -135,9 +142,9 @@ final class Renderer
         $thanks = trim($thanks) !== '' ? $thanks : '<p>' . self::e(self::text('LIB_MAUTICCONNECT_FORM_THANKS')) . '</p>';
 
         return '<div class="mauticconnect mauticconnect-form mauticconnect-form-' . $id . ' mauticconnect-form-done" id="mauticconnect-form-' . $id . '">'
-            . '<div class="mauticconnect-thanks" role="status">' . $thanks . '</div>'
+            . '<div class="mauticconnect-done-box"><div class="mauticconnect-thanks" role="status">' . $thanks . '</div>'
             . '<p class="mauticconnect-again"><a href="' . self::e(self::cleanUrl()->toString(['path', 'query'])) . '">'
-            . self::e(self::text('LIB_MAUTICCONNECT_FORM_AGAIN')) . '</a></p></div>';
+            . self::e(self::text('LIB_MAUTICCONNECT_FORM_AGAIN')) . '</a></p></div>' . self::fieldStyle() . '</div>';
     }
 
     /**
