@@ -6,7 +6,7 @@
 	<creationDate>2026-12</creationDate>
 	<copyright>(C) 2026 Ralf Fleischer</copyright>
 	<license>GNU General Public License version 2 or later</license>
-	<version>1.2.0</version>
+	<version>1.3.0</version>
 	<description><![CDATA[<p><strong>Mautic Connect</strong> – Mautic in Joomla 5/6: OAuth2-API, Tracking mit Einwilligung, Formulare, dynamische Inhalte, Fokus-Elemente, Assets, Landingpages, Benutzer- und Kontaktformular-Abgleich, Editor-Schaltfläche, Modul und Planer-Aufgaben.</p><p>Einrichten: System → Plugins → „System - Mautic Connect“.</p>]]></description>
 	<scriptfile>script.php</scriptfile>
 	<blockChildUninstall>true</blockChildUninstall>

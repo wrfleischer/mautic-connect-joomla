@@ -5,7 +5,7 @@
 	<creationDate>2026-12</creationDate>
 	<copyright>(C) 2026 Ralf Fleischer</copyright>
 	<license>GNU General Public License version 2 or later</license>
-	<version>1.2.0</version>
+	<version>1.3.0</version>
 	<description>MOD_MAUTICCONNECT_XML_DESCRIPTION</description>
 	<namespace path="src">RalfFleischer\Module\MauticConnect</namespace>
 	<files>
@@ -36,6 +36,7 @@
 				</field>
 				<field name="form_mode" type="list" default="" label="MOD_MAUTICCONNECT_FORM_MODE" showon="element:form">
 					<option value="">JGLOBAL_USE_GLOBAL</option>
+					<option value="joomla">MOD_MAUTICCONNECT_FORM_MODE_JOOMLA</option>
 					<option value="js">JavaScript</option>
 					<option value="iframe">iFrame</option>
 					<option value="html">HTML (API)</option>

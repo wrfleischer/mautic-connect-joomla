@@ -1,10 +1,10 @@
 # Mautic Connect für Joomla – Anleitung
 
-Version 1.2.0 · Joomla 5.2 und 6 · PHP 8.1+
+Version 1.3.0 · Joomla 5.2 und 6 · PHP 8.1+
 
 Mautic Connect ersetzt das alte Mautic-Plugin für Joomla 3. Es läuft unter Joomla 5.2 und Joomla 6 (getestet mit 6.2.2), spricht die Mautic-REST-API über OAuth2 an und bringt fast alles, was Mautic auf einer Website kann, in Joomla: Tracking mit Einwilligung, Formulare, dynamische Inhalte, Fokus-Elemente, Downloads, Landingpages, Abgleich von Benutzern und Kontaktformular, eine Editor-Schaltfläche, ein Modul und zwei Aufgaben für den Planer.
 
-Paket: `pkg_mauticconnect_1.2.0.zip` (selbst bauen mit `./build.sh` oder aus dem Ordner [releases](../releases)).
+Paket: `pkg_mauticconnect_1.3.0.zip` (selbst bauen mit `./build.sh` oder aus dem Ordner [releases](../releases)).
 
 ## 1. Was im Paket steckt
 
@@ -22,7 +22,7 @@ Nach der Installation sind System-, Inhalts-, Editor- und Aufgaben-Plugin aktiv.
 
 ## 2. Installation
 
-1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.2.0.zip`.
+1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.3.0.zip`.
 2. Ein altes Mautic-Plugin (Joomla 3) vorher deinstallieren. Die Shortcodes bleiben gültig (siehe Abschnitt 5).
 3. Weiter mit Abschnitt 3.
 
@@ -75,6 +75,7 @@ Shortcodes funktionieren in Beiträgen und, mit der Option „Shortcodes überal
 | `{mauticform 3}` oder `{mauticform id=3}` | Formular 3 (Mautic-Standard per JavaScript) |
 | `{mautic type="form" id=3}` | dasselbe, Schreibweise des alten Plugins |
 | `{mautic type="form" id=3 mode="iframe" height=600}` | Formular im iFrame (Design von Mautic, sauber getrennt) |
+| `{mautic type="form" id=3 mode="joomla"}` | **Empfohlen.** Formular läuft über deine Joomla-Seite, mit Spamschutz. Siehe unten |
 | `{mautic type="form" id=3 mode="html"}` | Formular-HTML wird per API geholt und direkt in die Seite gesetzt, am besten mit eigenem CSS zu gestalten. Fällt bei Mautic-Ausfall auf JavaScript zurück. Wird auch angezeigt, wenn ein Cookie-Hinweis fremde Skripte blockiert |
 | `{mautic type="content" slot="hero"}Standardtext{/mautic}` | Platz für dynamischen Inhalt; Mautic ersetzt den Standardtext je nach Kontakt (braucht Tracking) |
 | `{mautic type="focus" id=2}` | Fokus-Element: Pop-up, Leiste, Vollbild (Mautic steuert, wann es erscheint) |
@@ -83,7 +84,26 @@ Shortcodes funktionieren in Beiträgen und, mit der Option „Shortcodes überal
 | `{mautic type="tags" values="interesse-laser,-alt"}` | Besucher dieser Seite bekommen den Tag „interesse-laser“, der Tag „alt“ wird entfernt (braucht Tracking) |
 | `{mautic type="video" gate-time=15 form-id=1 src="https://www.youtube.com/watch?v=…"}` | Video, das nach 15 Sekunden ein Formular verlangt. Funktion von Mautic, vor dem Einsatz mit deiner Mautic-Version testen |
 
-### Dank an der Stelle des Formulars (ab 1.2.0)
+### Formulare über Joomla mit Spamschutz (ab 1.3.0)
+
+Im Modul bei **Einbindung** „Über Joomla mit Spamschutz“ wählen, im Shortcode `mode="joomla"`, oder im System-Plugin als Standard für alle Formulare.
+
+Was dann passiert:
+
+- Das Formular geht zuerst an deine Joomla-Seite. Joomla prüft es und gibt es an Mautic weiter. Der Browser des Besuchers spricht nicht mit Mautic, Cookie-Hinweise blockieren also nichts.
+- Bei jedem Aufruf steht eine **andere Rechenaufgabe** im Formular. Jede Aufgabe gilt nur einmal.
+- Wer schneller als drei Sekunden abschickt, muss es noch einmal versuchen.
+- Pro Anschluss sind fünf Nachrichten pro Stunde erlaubt (im System-Plugin einstellbar: „Nachrichten pro Stunde“). Die IP-Adresse wird dafür nicht im Klartext gespeichert, sondern nur ein Prüfwert, der nach einer Stunde verfällt.
+- Bei einem Fehler bleiben die Eingaben stehen.
+- Nach dem Absenden steht der Dank an der Stelle des Formulars. Eine Weiterleitung in Mautic wird dabei nicht benutzt.
+
+**Geheimes Feld (empfohlen):** Lege in Mautic im Formular ein Captcha-Feld an und trage als Antwort eine lange zufällige Zeichenfolge ein. Joomla zeigt das Feld nicht an und füllt es selbst aus. Wer sein Formular direkt an Mautic schickt, kennt die Antwort nicht und wird abgewiesen. Ein Captcha-Feld **ohne** Antwort bleibt als unsichtbare Falle für Bots im Formular.
+
+Nicht möglich sind auf diesem Weg Datei-Uploads, mehrseitige Formulare und Felder, die von anderen Feldern abhängen. Solche Formulare bindet das Plugin automatisch per JavaScript ein.
+
+In Mautic erscheint bei den Einsendungen die IP-Adresse deines Webservers, nicht die des Besuchers.
+
+### Dank an der Stelle des Formulars bei HTML (API) (ab 1.2.0)
 
 Nach dem Absenden kann der Besucher auf derselben Seite bleiben. Statt der Felder steht dort dein Dank, der Rest der Seite bleibt gleich.
 

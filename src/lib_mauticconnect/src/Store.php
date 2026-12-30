@@ -90,6 +90,68 @@ final class Store
         $db->setQuery($query)->execute();
     }
 
+    /**
+     * Adds an entry only if the key is new. Returns false if it already exists.
+     */
+    public static function add(string $key, string $value, int $ttl): bool
+    {
+        try {
+            $db      = self::db();
+            $expires = time() + $ttl;
+            $now     = Factory::getDate()->toSql();
+            $query   = $db->createQuery()
+                ->insert($db->quoteName(self::TABLE))
+                ->columns($db->quoteName(['store_key', 'store_value', 'expires', 'modified']))
+                ->values(':key, :value, :expires, :modified')
+                ->bind(':key', $key)
+                ->bind(':value', $value)
+                ->bind(':expires', $expires, ParameterType::INTEGER)
+                ->bind(':modified', $now);
+
+            return (bool) $db->setQuery($query)->execute();
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
+    /**
+     * Number of entries that are still valid.
+     */
+    public static function countPrefix(string $prefix): int
+    {
+        $db    = self::db();
+        $like  = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $prefix) . '%';
+        $now   = time();
+        $query = $db->createQuery()
+            ->select('COUNT(*)')
+            ->from($db->quoteName(self::TABLE))
+            ->where($db->quoteName('store_key') . ' LIKE :prefix')
+            ->where($db->quoteName('expires') . ' > :now')
+            ->bind(':prefix', $like)
+            ->bind(':now', $now, ParameterType::INTEGER);
+
+        return (int) $db->setQuery($query)->loadResult();
+    }
+
+    /**
+     * Deletes expired entries with this prefix.
+     */
+    public static function purge(string $prefix): void
+    {
+        $db    = self::db();
+        $like  = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $prefix) . '%';
+        $now   = time();
+        $query = $db->createQuery()
+            ->delete($db->quoteName(self::TABLE))
+            ->where($db->quoteName('store_key') . ' LIKE :prefix')
+            ->where($db->quoteName('expires') . ' > 0')
+            ->where($db->quoteName('expires') . ' <= :now')
+            ->bind(':prefix', $like)
+            ->bind(':now', $now, ParameterType::INTEGER);
+
+        $db->setQuery($query)->execute();
+    }
+
     public static function getJson(string $key): ?array
     {
         $raw = self::get($key);

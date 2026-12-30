@@ -19,6 +19,7 @@ use Joomla\Event\Event;
 use Joomla\Event\SubscriberInterface;
 use RalfFleischer\Library\MauticConnect\Config;
 use RalfFleischer\Library\MauticConnect\Field\MauticstatusField;
+use RalfFleischer\Library\MauticConnect\FormProxy;
 use RalfFleischer\Library\MauticConnect\Log;
 use RalfFleischer\Library\MauticConnect\MauticClient;
 use RalfFleischer\Library\MauticConnect\Shortcodes;
@@ -44,6 +45,10 @@ final class MauticConnect extends CMSPlugin implements SubscriberInterface
             'onAfterRender'       => 'onAfterRender',
             'onAjaxMauticconnect' => 'onAjax',
             'onSubmitContact'     => 'onSubmitContact',
+            'onAfterRoute'        => 'onAfterRoute',
+            // Pages with a form are never stored in the page cache
+            'onPageCacheSetCaching' => 'onPageCacheSetCaching',
+            'onPageCacheIsExcluded' => 'onPageCacheIsExcluded',
         ];
     }
 
@@ -156,6 +161,17 @@ JS;
 
     public function onAfterRender(Event $event): void
     {
+        $this->processShortcodes();
+
+        $app = $this->getApplication();
+
+        if ($app->isClient('site') && FormProxy::hasPlaceholder($body = (string) $app->getBody())) {
+            $app->setBody(FormProxy::process($body));
+        }
+    }
+
+    private function processShortcodes(): void
+    {
         $app = $this->getApplication();
 
         if (!$app->isClient('site') || (int) $this->params->get('shortcodes_everywhere', 1) !== 1) {
@@ -202,6 +218,45 @@ JS;
         }
 
         $app->setBody($head . implode('', $parts));
+    }
+
+    /* ---------------------------------------------------------------------
+     * Mautic forms that are sent through Joomla
+     * ------------------------------------------------------------------- */
+
+    public function onAfterRoute(Event $event): void
+    {
+        $app = $this->getApplication();
+
+        if (!$app->isClient('site') || $app->getInput()->post->getInt('mc_form', 0) <= 0) {
+            return;
+        }
+
+        try {
+            $url = FormProxy::submit();
+        } catch (\Throwable $e) {
+            Log::error('Form could not be processed: ' . $e->getMessage());
+
+            return;
+        }
+
+        if ($url !== null) {
+            $app->redirect($url, 303);
+        }
+    }
+
+    public function onPageCacheSetCaching(Event $event): void
+    {
+        if ($this->getApplication()->getInput()->get->getInt('mautic_form', 0) > 0) {
+            $event->addResult(false);
+        }
+    }
+
+    public function onPageCacheIsExcluded(Event $event): void
+    {
+        if (FormProxy::wasRendered()) {
+            $event->addResult(true);
+        }
     }
 
     /* ---------------------------------------------------------------------

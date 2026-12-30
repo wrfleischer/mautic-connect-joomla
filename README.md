@@ -16,7 +16,7 @@ Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dyn
 
 ```
 {mauticform 3}
-{mautic type="form" id=3 mode="iframe|html"}
+{mautic type="form" id=3 mode="joomla|iframe|html"}
 {mautic type="content" slot="x"}Standardtext{/mautic}
 {mautic type="focus" id=2}
 {mautic type="asset" id=7}
@@ -24,6 +24,10 @@ Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dyn
 {mautic type="tags" values="a,-b"}
 {mautic type="video" gate-time=15 form-id=1 src="..."}
 ```
+
+## Formulare mit Spamschutz
+
+Ab Version 1.3.0 können Formulare über Joomla laufen: wechselnde Rechenaufgabe, Zeitprüfung, Begrenzung pro Stunde und ein geheimes Feld, ohne Google und ohne fremde Skripte im Browser. [Anleitung](docs/anleitung.md)
 
 ## Dank statt Formular
 
@@ -55,7 +59,7 @@ Mehrere Joomla-Seiten können dasselbe Mautic nutzen. Jeder Kontakt bekommt das 
 
 ## Stand
 
-Version 1.2.0. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Verbindung und Formulare laufen auch mit einem echten Mautic 7. Rückmeldungen sind willkommen.
+Version 1.3.0. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Verbindung und Formulare laufen auch mit einem echten Mautic 7. Rückmeldungen sind willkommen.
 
 ## Mitmachen
 

@@ -38,13 +38,18 @@ final class Renderer
     }
 
     /**
-     * @param string $mode   js | iframe | html
+     * @param string $mode   js | iframe | html | joomla
      * @param string $thanks HTML shown instead of the form after it was sent (empty = default text)
      */
     public static function form(int $id, string $mode = '', int $height = 0, string $thanks = ''): string
     {
         if ($id <= 0) {
             return '<!-- Mautic Connect: form id missing -->';
+        }
+
+        // Sent through Joomla with spam protection, put into the page at the very end (see FormProxy)
+        if ($mode === FormProxy::MODE || ($mode === '' && Config::system()->get('form_mode', 'js') === FormProxy::MODE)) {
+            return FormProxy::placeholder($id, $thanks);
         }
 
         $state = self::formState($id);
