@@ -5,3 +5,4 @@ pkg/packages/
 Thumbs.db
 .vscode/
 .idea/
+!releases/*.zip

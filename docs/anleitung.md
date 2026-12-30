@@ -1,10 +1,10 @@
 # Mautic Connect für Joomla – Anleitung
 
-Version 1.1.0 · Joomla 5.2 und 6 · PHP 8.1+
+Version 1.1.1 · Joomla 5.2 und 6 · PHP 8.1+
 
 Mautic Connect ersetzt das alte Mautic-Plugin für Joomla 3. Es läuft unter Joomla 5.2 und Joomla 6 (getestet mit 6.2.2), spricht die Mautic-REST-API über OAuth2 an und bringt fast alles, was Mautic auf einer Website kann, in Joomla: Tracking mit Einwilligung, Formulare, dynamische Inhalte, Fokus-Elemente, Downloads, Landingpages, Abgleich von Benutzern und Kontaktformular, eine Editor-Schaltfläche, ein Modul und zwei Aufgaben für den Planer.
 
-Paket: `pkg_mauticconnect_1.1.0.zip` (selbst bauen mit `./build.sh` oder aus den [Releases](https://github.com/wrfleischer/mautic-connect-joomla/releases), sobald verfügbar).
+Paket: `pkg_mauticconnect_1.1.1.zip` (selbst bauen mit `./build.sh` oder aus dem Ordner [releases](../releases)).
 
 ## 1. Was im Paket steckt
 
@@ -22,7 +22,7 @@ Nach der Installation sind System-, Inhalts-, Editor- und Aufgaben-Plugin aktiv.
 
 ## 2. Installation
 
-1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.1.0.zip`.
+1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.1.1.zip`.
 2. Ein altes Mautic-Plugin (Joomla 3) vorher deinstallieren. Die Shortcodes bleiben gültig (siehe Abschnitt 5).
 3. Weiter mit Abschnitt 3.
 

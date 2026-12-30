@@ -27,7 +27,7 @@ Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dyn
 
 ## Installation
 
-1. Paket bauen (siehe unten) oder ein fertiges Paket unter [Releases](https://github.com/wrfleischer/mautic-connect-joomla/releases) herunterladen, sobald verfügbar.
+1. Paket bauen (siehe unten) oder das fertige Paket aus dem Ordner [releases](releases) herunterladen.
 2. In Joomla: **System → Erweiterungen installieren → Paketdatei hochladen**.
 3. Einrichten unter **System → Plugins → „System - Mautic Connect“**: Mautic-URL und Zugangsart eintragen. In Mautic dafür unter *Einstellungen → API-Zugangsdaten* einen OAuth2-Client anlegen. Schritt für Schritt: [Anleitung, Abschnitt 3](docs/anleitung.md).
 
@@ -39,13 +39,19 @@ Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dyn
 
 Erzeugt `dist/pkg_mauticconnect_<version>.zip`. Benötigt `bash` und `zip`.
 
+## Updates
+
+Ab Version 1.1.1 meldet Joomla neue Versionen unter **System → Aktualisieren → Erweiterungen** und installiert sie per Klick.
+
+Neue Version veröffentlichen: Versionsnummer in allen Manifesten erhöhen, `./release.sh` ausführen, dann alles committen und pushen.
+
 ## Mehrere Webseiten
 
 Mehrere Joomla-Seiten können dasselbe Mautic nutzen. Jeder Kontakt bekommt das Schlagwort „Webseite: Name“ der Seite, von der er kommt. Den Namen legst du im System-Plugin fest.
 
 ## Stand
 
-Version 1.1.0. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Tests gegen ein echtes Mautic 7 stehen noch aus, Rückmeldungen dazu sind besonders willkommen.
+Version 1.1.1. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Tests gegen ein echtes Mautic 7 stehen noch aus, Rückmeldungen dazu sind besonders willkommen.
 
 ## Mitmachen
 
