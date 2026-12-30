@@ -124,7 +124,7 @@ final class FormProxy
             $flash += ['messages' => [Lang::text('LIB_MAUTICCONNECT_FORM_ERROR')], 'values' => [], 'retry' => false];
         }
 
-        return $open . self::messages($flash['messages'] ?? []) . self::formHtml($id, $form, $flash['values'] ?? [], !empty($flash['retry'])) . '</div>';
+        return $open . self::messages($flash['messages'] ?? []) . self::formHtml($id, $form, $flash['values'] ?? [], !empty($flash['retry'])) . Renderer::fieldStyle() . '</div>';
     }
 
     private static function thanks(array $form, string $thanks): string

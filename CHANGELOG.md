@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.3.1 – 30.12.2026
+- Schrift in den Formularfeldern bleibt lesbar, wenn das Template zwischen hell und dunkel wechselt.
+
 ## 1.3.0 – 30.12.2026
 - Formulare können über Joomla laufen, mit Spamschutz: wechselnde Rechenaufgabe, Zeitprüfung, höchstens fünf Nachrichten pro Stunde (einstellbar) und ein geheimes Feld. Ohne Google und ohne fremde Skripte im Browser.
 - Bei einem Fehler bleiben die Eingaben stehen.

@@ -86,7 +86,7 @@ final class Renderer
                     return '<div class="mauticconnect mauticconnect-form mauticconnect-form-' . $id . '" id="mauticconnect-form-' . $id . '">'
                         . ($anchor !== '' ? '<span id="' . self::e($anchor) . '"></span>' : '')
                         . ($state === 'error' ? '<div class="alert alert-danger" role="alert">' . self::e(self::text('LIB_MAUTICCONNECT_FORM_ERROR')) . '</div>' : '')
-                        . self::withReturnUrl($html, $id) . '</div>';
+                        . self::withReturnUrl($html, $id) . self::fieldStyle() . '</div>';
                 }
             } catch (\Throwable $e) {
                 Log::warning('Form ' . $id . ' could not be loaded via API, falling back to JavaScript embed: ' . $e->getMessage());
@@ -95,6 +95,20 @@ final class Renderer
 
         return '<div class="mauticconnect mauticconnect-form mauticconnect-form-' . $id . '">'
             . '<script src="' . self::e($base . '/form/generate.js?id=' . $id) . '"></script></div>';
+    }
+
+    /**
+     * Mautic gives the fields a white background but no text colour. Templates that switch between
+     * light and dark would then show white text on white fields, so both are set together.
+     */
+    public static function fieldStyle(): string
+    {
+        return '<style>'
+            . '.mauticconnect-form .mauticform-innerform .mauticform-input,.mauticconnect-form .mauticform-innerform .mauticform-textarea,'
+            . '.mauticconnect-form .mauticform-innerform .mauticform-selectbox{color:#212529;caret-color:#212529;-webkit-text-fill-color:#212529;background-color:#fff;color-scheme:light}'
+            . '.mauticconnect-form .mauticform-innerform .mauticform-input::placeholder,.mauticconnect-form .mauticform-innerform .mauticform-textarea::placeholder'
+            . '{color:#5f676e;-webkit-text-fill-color:#5f676e;opacity:1}'
+            . '</style>';
     }
 
     /**
