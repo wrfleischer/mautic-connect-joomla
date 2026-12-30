@@ -8,6 +8,10 @@
 
 namespace RalfFleischer\Library\MauticConnect;
 
+use Joomla\CMS\Factory;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
+
 // phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
 // phpcs:enable PSR1.Files.SideEffects
@@ -22,7 +26,7 @@ final class Renderer
         $type = strtolower($attrs['type'] ?? 'form');
 
         return match ($type) {
-            'form'                     => self::form((int) ($attrs['id'] ?? 0), $attrs['mode'] ?? '', (int) ($attrs['height'] ?? 0)),
+            'form'                     => self::form((int) ($attrs['id'] ?? 0), $attrs['mode'] ?? '', (int) ($attrs['height'] ?? 0), self::e((string) ($attrs['thanks'] ?? ''))),
             'content', 'dwc', 'slot'   => self::dynamicContent((string) ($attrs['slot'] ?? $attrs['name'] ?? ''), $content),
             'focus'                    => self::focus((int) ($attrs['id'] ?? 0)),
             'video'                    => self::video($attrs),
@@ -34,12 +38,20 @@ final class Renderer
     }
 
     /**
-     * @param string $mode js | iframe | html
+     * @param string $mode   js | iframe | html
+     * @param string $thanks HTML shown instead of the form after it was sent (empty = default text)
      */
-    public static function form(int $id, string $mode = '', int $height = 0): string
+    public static function form(int $id, string $mode = '', int $height = 0, string $thanks = ''): string
     {
         if ($id <= 0) {
             return '<!-- Mautic Connect: form id missing -->';
+        }
+
+        $state = self::formState($id);
+
+        // Mautic sent the visitor back to this page: show the thank-you text in place of the form
+        if ($state === 'done') {
+            return self::formThanks($id, $thanks);
         }
 
         $base = Config::baseUrl();
@@ -63,7 +75,13 @@ final class Renderer
                 $html = (string) ($form['cachedHtml'] ?? '');
 
                 if ($html !== '') {
-                    return '<div class="mauticconnect mauticconnect-form mauticconnect-form-' . $id . '">' . $html . '</div>';
+                    // Mautic adds "#alias" when it returns the visitor because of a wrong entry
+                    $anchor = strtolower((string) ($form['alias'] ?? ''));
+
+                    return '<div class="mauticconnect mauticconnect-form mauticconnect-form-' . $id . '" id="mauticconnect-form-' . $id . '">'
+                        . ($anchor !== '' ? '<span id="' . self::e($anchor) . '"></span>' : '')
+                        . ($state === 'error' ? '<div class="alert alert-danger" role="alert">' . self::e(self::text('LIB_MAUTICCONNECT_FORM_ERROR')) . '</div>' : '')
+                        . self::withReturnUrl($html, $id) . '</div>';
                 }
             } catch (\Throwable $e) {
                 Log::warning('Form ' . $id . ' could not be loaded via API, falling back to JavaScript embed: ' . $e->getMessage());
@@ -72,6 +90,70 @@ final class Renderer
 
         return '<div class="mauticconnect mauticconnect-form mauticconnect-form-' . $id . '">'
             . '<script src="' . self::e($base . '/form/generate.js?id=' . $id) . '"></script></div>';
+    }
+
+    /**
+     * Reads from the address whether the visitor just came back from Mautic: 'done', 'error' or ''.
+     * The texts Mautic adds to the address are never shown, because anyone could put their own text there.
+     */
+    private static function formState(int $id): string
+    {
+        $input = Factory::getApplication()->getInput();
+
+        if ($input->get->getInt('mautic_form', 0) !== $id) {
+            return '';
+        }
+
+        if ($input->get->getString('mauticError', '') !== '') {
+            return 'error';
+        }
+
+        return $input->get->getInt('mautic_done', 0) === 1 || $input->get->getString('mauticMessage', '') !== '' ? 'done' : '';
+    }
+
+    private static function formThanks(int $id, string $thanks): string
+    {
+        $thanks = trim($thanks) !== '' ? $thanks : '<p>' . self::e(self::text('LIB_MAUTICCONNECT_FORM_THANKS')) . '</p>';
+
+        return '<div class="mauticconnect mauticconnect-form mauticconnect-form-' . $id . ' mauticconnect-form-done" id="mauticconnect-form-' . $id . '">'
+            . '<div class="mauticconnect-thanks" role="status">' . $thanks . '</div>'
+            . '<p class="mauticconnect-again"><a href="' . self::e(self::cleanUrl()->toString(['path', 'query'])) . '">'
+            . self::e(self::text('LIB_MAUTICCONNECT_FORM_AGAIN')) . '</a></p></div>';
+    }
+
+    /**
+     * Tells Mautic to which page the visitor should return.
+     */
+    private static function withReturnUrl(string $html, int $id): string
+    {
+        $uri = self::cleanUrl();
+        $uri->setVar('mautic_form', $id);
+        $return = self::e($uri->toString(['scheme', 'host', 'port', 'path', 'query']));
+
+        return preg_replace_callback(
+            '#(<input\b[^>]*\bname="mauticform\[return\]"[^>]*\bvalue=")[^"]*(")#i',
+            static fn (array $m) => $m[1] . $return . $m[2],
+            $html
+        ) ?? $html;
+    }
+
+    private static function cleanUrl(): Uri
+    {
+        $uri = clone Uri::getInstance();
+        $uri->setFragment('');
+
+        foreach (['mautic_form', 'mautic_done', 'mauticMessage', 'mauticError'] as $name) {
+            $uri->delVar($name);
+        }
+
+        return $uri;
+    }
+
+    private static function text(string $key): string
+    {
+        Factory::getApplication()->getLanguage()->load('lib_mauticconnect', JPATH_SITE);
+
+        return Text::_($key);
     }
 
     public static function dynamicContent(string $slot, string $default = ''): string

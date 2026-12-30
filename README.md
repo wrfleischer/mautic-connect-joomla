@@ -25,6 +25,10 @@ Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dyn
 {mautic type="video" gate-time=15 form-id=1 src="..."}
 ```
 
+## Dank statt Formular
+
+Ab Version 1.2.0 kann nach dem Absenden ein eigener Dank an der Stelle des Formulars stehen, ohne eigene Danke-Seite und ohne fremde Skripte: [Anleitung](docs/anleitung.md).
+
 ## Installation
 
 1. Paket bauen (siehe unten) oder das fertige Paket aus dem Ordner [releases](releases) herunterladen.
@@ -51,7 +55,7 @@ Mehrere Joomla-Seiten können dasselbe Mautic nutzen. Jeder Kontakt bekommt das 
 
 ## Stand
 
-Version 1.1.1. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Tests gegen ein echtes Mautic 7 stehen noch aus, Rückmeldungen dazu sind besonders willkommen.
+Version 1.2.0. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Verbindung und Formulare laufen auch mit einem echten Mautic 7. Rückmeldungen sind willkommen.
 
 ## Mitmachen
 

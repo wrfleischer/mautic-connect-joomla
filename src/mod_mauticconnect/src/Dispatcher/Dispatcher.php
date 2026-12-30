@@ -27,7 +27,7 @@ class Dispatcher extends AbstractModuleDispatcher
         $params = $data['params'];
 
         $html = match ((string) $params->get('element', 'form')) {
-            'form'      => Renderer::form((int) $params->get('form_id', 0), (string) $params->get('form_mode', ''), (int) $params->get('height', 600)),
+            'form'      => Renderer::form((int) $params->get('form_id', 0), (string) $params->get('form_mode', ''), (int) $params->get('height', 600), (string) $params->get('thanks', '')),
             'dwc'       => Renderer::dynamicContent((string) $params->get('slot', ''), HTMLHelper::_('content.prepare', (string) $params->get('default_content', ''), '', 'mod_mauticconnect.content')),
             'focus'     => Renderer::focus((int) $params->get('focus_id', 0)),
             'asset'     => Renderer::asset((int) $params->get('asset_id', 0), (string) $params->get('link_text', ''), 'btn btn-primary'),

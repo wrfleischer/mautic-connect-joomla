@@ -5,7 +5,7 @@
 	<creationDate>2026-12</creationDate>
 	<copyright>(C) 2026 Ralf Fleischer</copyright>
 	<license>GNU General Public License version 2 or later</license>
-	<version>1.1.1</version>
+	<version>1.2.0</version>
 	<description>MOD_MAUTICCONNECT_XML_DESCRIPTION</description>
 	<namespace path="src">RalfFleischer\Module\MauticConnect</namespace>
 	<files>
@@ -41,6 +41,7 @@
 					<option value="html">HTML (API)</option>
 				</field>
 				<field name="height" type="number" default="600" filter="integer" label="MOD_MAUTICCONNECT_HEIGHT" showon="element:form[AND]form_mode:iframe" />
+				<field name="thanks" type="editor" filter="safehtml" buttons="false" label="MOD_MAUTICCONNECT_THANKS" description="MOD_MAUTICCONNECT_THANKS_DESC" showon="element:form" />
 				<field name="slot" type="text" label="MOD_MAUTICCONNECT_SLOT" description="MOD_MAUTICCONNECT_SLOT_DESC" showon="element:dwc" />
 				<field name="default_content" type="editor" filter="safehtml" buttons="false" label="MOD_MAUTICCONNECT_DEFAULT_CONTENT" showon="element:dwc" />
 				<field name="focus_id" type="Mauticlist" entity="focus" label="MOD_MAUTICCONNECT_FOCUS" showon="element:focus">
