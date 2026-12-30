@@ -5,7 +5,7 @@
 	<creationDate>2026-12</creationDate>
 	<copyright>(C) 2026 Ralf Fleischer</copyright>
 	<license>GNU General Public License version 2 or later</license>
-	<version>1.0.0</version>
+	<version>1.1.0</version>
 	<description>PLG_SYSTEM_MAUTICCONNECT_XML_DESCRIPTION</description>
 	<namespace path="src">RalfFleischer\Plugin\System\MauticConnect</namespace>
 	<files>
@@ -42,6 +42,11 @@
 			<fieldset name="basic" label="PLG_SYSTEM_MAUTICCONNECT_FIELDSET_CONNECTION">
 				<field name="status" type="Mauticstatus" />
 				<field name="base_url" type="url" label="PLG_SYSTEM_MAUTICCONNECT_BASE_URL" description="PLG_SYSTEM_MAUTICCONNECT_BASE_URL_DESC" hint="https://mautic.example.com" filter="url" validate="url" schemes="https,http" />
+				<field name="site_name" type="text" label="PLG_SYSTEM_MAUTICCONNECT_SITE_NAME" description="PLG_SYSTEM_MAUTICCONNECT_SITE_NAME_DESC" maxlength="60" filter="string" hint="Erlebe Usedom" />
+				<field name="site_tag" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="PLG_SYSTEM_MAUTICCONNECT_SITE_TAG" description="PLG_SYSTEM_MAUTICCONNECT_SITE_TAG_DESC">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
 				<field name="auth_mode" type="list" label="PLG_SYSTEM_MAUTICCONNECT_AUTH_MODE" description="PLG_SYSTEM_MAUTICCONNECT_AUTH_MODE_DESC" default="oauth2_cc">
 					<option value="oauth2_cc">PLG_SYSTEM_MAUTICCONNECT_AUTH_CC</option>
 					<option value="oauth2_code">PLG_SYSTEM_MAUTICCONNECT_AUTH_CODE</option>

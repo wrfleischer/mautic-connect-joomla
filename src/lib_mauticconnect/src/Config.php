@@ -53,6 +53,35 @@ final class Config
         return rtrim($url, '/');
     }
 
+    /**
+     * Name under which this website appears in Mautic. One Mautic can serve several websites.
+     */
+    public static function siteName(): string
+    {
+        $name = trim((string) self::system()->get('site_name', ''));
+
+        if ($name === '') {
+            try {
+                $name = (string) Factory::getApplication()->get('sitename', '');
+            } catch (\Throwable) {
+                // No application (e.g. during installation)
+            }
+        }
+
+        // Commas separate tags, a leading minus would remove the tag
+        return mb_substr(ltrim((string) preg_replace('/[\s,|]+/u', ' ', $name), '- '), 0, 60);
+    }
+
+    /**
+     * Tag that every contact gets, so it stays visible which website it came from. Empty if switched off.
+     */
+    public static function siteTag(): string
+    {
+        $name = self::siteName();
+
+        return $name !== '' && (int) self::system()->get('site_tag', 1) === 1 ? 'Webseite: ' . $name : '';
+    }
+
     public static function reset(): void
     {
         self::$cache = [];

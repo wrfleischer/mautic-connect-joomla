@@ -93,6 +93,11 @@ final class MauticConnect extends CMSPlugin implements SubscriberInterface
             $data[$alias] = $value;
         }
 
+        // Also visitors who fill in a Mautic form can be assigned to this website
+        if ($siteTag = Config::siteTag()) {
+            Tracking::addTags([$siteTag]);
+        }
+
         if ($tags = Tracking::getTags()) {
             $data['tags'] = implode(',', $tags);
         }

@@ -1,10 +1,10 @@
 # Mautic Connect für Joomla – Anleitung
 
-Version 1.0.0 · Joomla 5.2 und 6 · PHP 8.1+
+Version 1.1.0 · Joomla 5.2 und 6 · PHP 8.1+
 
 Mautic Connect ersetzt das alte Mautic-Plugin für Joomla 3. Es läuft unter Joomla 5.2 und Joomla 6 (getestet mit 6.2.2), spricht die Mautic-REST-API über OAuth2 an und bringt fast alles, was Mautic auf einer Website kann, in Joomla: Tracking mit Einwilligung, Formulare, dynamische Inhalte, Fokus-Elemente, Downloads, Landingpages, Abgleich von Benutzern und Kontaktformular, eine Editor-Schaltfläche, ein Modul und zwei Aufgaben für den Planer.
 
-Paket: `pkg_mauticconnect_1.0.0.zip` (selbst bauen mit `./build.sh` oder aus den [Releases](https://github.com/wrfleischer/mautic-connect-joomla/releases), sobald verfügbar).
+Paket: `pkg_mauticconnect_1.1.0.zip` (selbst bauen mit `./build.sh` oder aus den [Releases](https://github.com/wrfleischer/mautic-connect-joomla/releases), sobald verfügbar).
 
 ## 1. Was im Paket steckt
 
@@ -22,7 +22,7 @@ Nach der Installation sind System-, Inhalts-, Editor- und Aufgaben-Plugin aktiv.
 
 ## 2. Installation
 
-1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.0.0.zip`.
+1. Joomla-Backend → System → Erweiterungen installieren → Paketdatei hochladen → `pkg_mauticconnect_1.1.0.zip`.
 2. Ein altes Mautic-Plugin (Joomla 3) vorher deinstallieren. Die Shortcodes bleiben gültig (siehe Abschnitt 5).
 3. Weiter mit Abschnitt 3.
 
@@ -41,6 +41,7 @@ Nach der Installation sind System-, Inhalts-, Editor- und Aufgaben-Plugin aktiv.
 System → Plugins → **System - Mautic Connect** → Reiter **Verbindung**:
 
 - **Mautic-Adresse**: z. B. `https://mautic.example.com` (ohne `/api`; wird sonst automatisch abgeschnitten).
+- **Name dieser Webseite in Mautic**: z. B. „Erlebe Usedom“. Jeder Kontakt, der über Joomla nach Mautic kommt, erhält das Schlagwort „Webseite: Erlebe Usedom“. So trennst du mehrere Webseiten mit einem Mautic. Für Empfängerlisten in Mautic ein Segment mit dem Filter „Schlagwörter“ anlegen. Kontakte aus Formularen, die direkt in Mautic abgeschickt werden, bekommen das Schlagwort nur, wenn das Tracking eingeschaltet und erlaubt ist.
 - **Anmeldung**:
   - **OAuth2 – Client Credentials (empfohlen)**: Server spricht direkt mit Server, kein Login, das Token holt sich das Plugin selbst und erneuert es stündlich.
   - **OAuth2 – Authorization Code**: Speichern, dann **„Mit Mautic verbinden“** klicken, in Mautic anmelden und zustimmen. Danach läuft die Verbindung mit Refresh-Token weiter. Mautic lässt ein Refresh-Token nach 14 Tagen ohne Nutzung verfallen, deshalb die Planer-Aufgabe „Verbindung aktiv halten“ einrichten (Abschnitt 9).

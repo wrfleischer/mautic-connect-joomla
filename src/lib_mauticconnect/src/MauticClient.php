@@ -547,12 +547,12 @@ final class MauticClient
             $fields['overwriteWithBlank'] = true;
         }
 
-        return (array) ($this->post('contacts/new', $fields)['contact'] ?? []);
+        return (array) ($this->post('contacts/new', $this->withSite($fields))['contact'] ?? []);
     }
 
     public function updateContact(int $id, array $fields): array
     {
-        return (array) ($this->patch('contacts/' . $id . '/edit', $fields)['contact'] ?? []);
+        return (array) ($this->patch('contacts/' . $id . '/edit', $this->withSite($fields))['contact'] ?? []);
     }
 
     /**
@@ -560,7 +560,23 @@ final class MauticClient
      */
     public function upsertContacts(array $contacts): array
     {
-        return $this->post('contacts/batch/new', array_values($contacts));
+        return $this->post('contacts/batch/new', array_map($this->withSite(...), array_values($contacts)));
+    }
+
+    /**
+     * Adds the tag of this website, unless the caller removes it on purpose.
+     */
+    private function withSite(array $fields): array
+    {
+        $tag  = Config::siteTag();
+        $tags = $fields['tags'] ?? [];
+        $tags = \is_array($tags) ? array_values($tags) : array_filter(array_map('trim', explode(',', (string) $tags)));
+
+        if ($tag !== '' && !\in_array($tag, $tags, true) && !\in_array('-' . $tag, $tags, true)) {
+            $fields['tags'] = [...$tags, $tag];
+        }
+
+        return $fields;
     }
 
     public function deleteContact(int $id): void

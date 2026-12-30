@@ -39,9 +39,13 @@ Verbindet Joomla 5.2 und 6 mit [Mautic](https://www.mautic.org/): Formulare, dyn
 
 Erzeugt `dist/pkg_mauticconnect_<version>.zip`. Benötigt `bash` und `zip`.
 
+## Mehrere Webseiten
+
+Mehrere Joomla-Seiten können dasselbe Mautic nutzen. Jeder Kontakt bekommt das Schlagwort „Webseite: Name“ der Seite, von der er kommt. Den Namen legst du im System-Plugin fest.
+
 ## Stand
 
-Version 1.0.0. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Tests gegen ein echtes Mautic 7 stehen noch aus, Rückmeldungen dazu sind besonders willkommen.
+Version 1.1.0. Getestet auf Joomla 6.2.2 mit einem nachgebauten Mautic-Server. Tests gegen ein echtes Mautic 7 stehen noch aus, Rückmeldungen dazu sind besonders willkommen.
 
 ## Mitmachen
 
